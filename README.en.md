@@ -2,6 +2,10 @@
 
 # DSH SIP Softphone
 
+[![Version](https://img.shields.io/github/package-json/v/Dazhuwei/dsh-sip?label=version)](package.json)
+[![License GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-0f766e)](LICENSE)
+[![macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-334155)](#platform-support)
+
 [中文](README.md) | [GPL-3.0-only](LICENSE) | [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 An independent community plugin for DeepSeek Harness on Apple Silicon Macs. Make and receive calls, mute the microphone, send DTMF tones and review diagnostic events.

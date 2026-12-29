@@ -2,6 +2,10 @@
 
 # DSH SIP 软电话
 
+[![版本](https://img.shields.io/github/package-json/v/Dazhuwei/dsh-sip?label=version)](package.json)
+[![开源协议 GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-0f766e)](LICENSE)
+[![平台 macOS Apple Silicon](https://img.shields.io/badge/macOS-Apple%20Silicon-334155)](#安装前确认)
+
 在 DeepSeek Harness 中接听和拨打 SIP 电话，切回聊天页面也能收到来电提醒。
 
 [English](README.en.md) · [GPL-3.0-only](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
