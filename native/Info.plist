@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>local.dsh.sip.phone</string>
+  <key>CFBundleName</key><string>DSH SIP</string>
+  <key>NSMicrophoneUsageDescription</key><string>DSH SIP 需要麦克风才能在拨打或接听电话时发送你的语音。</string>
+</dict></plist>

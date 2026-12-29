@@ -1,0 +1,13 @@
+/native/phone
+/native/.build/
+node_modules/
+.DS_Store
+.env
+.env.*
+*.log
+*.pcap*
+*.pem
+*.key
+*.p12
+*.tgz
+*.zip

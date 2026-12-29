@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "SIP phone",
+    "description": "Register on this Mac in Settings or SIP phone in the sidebar. Supports Do Not Disturb, mute and hold. Auto-answer is off by default; enabling it can activate your microphone in the background. Disabling the plugin ends calls."
+  }
+}
