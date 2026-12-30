@@ -43,6 +43,7 @@ window.__ModuleLoader__.load({
       timeout: ['读取本机通话状态超时。', 'Local phone request timed out.'],
       invalid_action: ['当前状态无法执行此操作。', 'Action unavailable in this state.'],
       engine_failed: ['通话组件异常，请检查本机安装。', 'Check the local calling engine installation.'],
+      engine_missing: ['未检测到可执行的通话引擎。请在 Apple Silicon Mac 上进入本插件安装目录，运行 bash native/build.sh，完成后刷新页面。', 'No executable calling engine found. On an Apple Silicon Mac, run bash native/build.sh from the installed plugin directory, then refresh.'],
       ring: ['来电振铃', 'Ringtone'], logs: ['诊断日志', 'Diagnostics'], empty: ['暂无记录', 'No events'],
       copy: ['复制日志', 'Copy log'], copied: ['已复制', 'Copied'], clear: ['清空', 'Clear'],
       select: ['请手动复制已选日志', 'Copy the selected text manually'],
@@ -303,6 +304,7 @@ window.__ModuleLoader__.load({
           (pending || registering || call === 'dialing') && h('progress', { 'aria-label': t(status) }),
           error && h('div', { className: 'error', role: 'alert' }, Object.hasOwn(messages, error) ? t(error) : String(error)),
           !error && code && h('div',{className:'error',role:'alert'},`${t('outbound_failed')} · SIP ${code} ${reasons[code] ? t(reasons[code]) : ''}`),
+          state.engineReady === false ? (error !== 'engine_missing' && h('div', { className:'notice', role:'status' }, t('engine_missing'))) :
           idle && !online && !registering ? signIn() : h('div', { className: 'stack' },
             !idle && h('div', { className: 'peer', role: incoming ? 'alert' : undefined }, state.peer || t('unknown')),
             incoming && state.autoAnswer && state.autoAnswerAt != null && h(Countdown, {

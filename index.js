@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process'
+import { accessSync, constants } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
@@ -15,7 +16,16 @@ function address(value) {
   return (!port || +port <= 65535) && host.split('.').every(part => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/i.test(part))
 }
 
-export function createPhone(launch = spawn) {
+function engineReady() {
+  try {
+    accessSync(executable, constants.X_OK)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function createPhone(launch = spawn, ready = launch === spawn ? engineReady : () => true) {
   let state = initial(), engine, timer, disposed = false
   let ringEnabled = true
   let policy = { autoAnswer: false, delaySeconds: 3, dnd: false }
@@ -27,7 +37,7 @@ export function createPhone(launch = spawn) {
     logs.push(entry)
     if (logs.length > 100) logs.shift()
   }
-  const snapshot = () => ({ ...state, ...policy, ringEnabled, logs: logs.slice() })
+  const snapshot = () => ({ ...state, ...policy, engineReady: !!engine || ready(), ringEnabled, logs: logs.slice() })
   function stop() {
     clearTimeout(timer)
     state.autoAnswerAt = null
@@ -144,6 +154,7 @@ export function createPhone(launch = spawn) {
         return snapshot()
       case 'register': {
         if (engine) return reject('busy')
+        if (!ready()) return reject('engine_missing')
         const { server, proxy = '', user, password, transport } = input
         if (proxy !== '' && !address(proxy)) return reject('invalid_proxy')
         const auth = input.auth || user, domain = input.domain || server

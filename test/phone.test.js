@@ -14,6 +14,18 @@ function fixture(t) {
   return { sent, cmd: phone.command, emit: e => child.stdout.write(JSON.stringify(e) + '\n') }
 }
 
+test('missing engine blocks registration and status picks up a manual build', () => {
+  let ready = false
+  const phone = createPhone(() => assert.fail('unexpected launch'), () => ready)
+  assert.equal(phone.command({op:'status'}).engineReady, false)
+  const result = phone.command(account)
+  assert.equal(result.error, 'engine_missing')
+  assert.equal(JSON.stringify(result).includes(account.password), false)
+  ready = true
+  assert.equal(phone.command({op:'status'}).engineReady, true)
+  phone.dispose()
+})
+
 test('reject malformed accounts before launch, never echo credentials', t => {
   const {cmd, sent, emit} = fixture(t)
   for (const proxy of ['host:65536', 'sip:host', 'one two', 'host;hide', 'host\r\n'])

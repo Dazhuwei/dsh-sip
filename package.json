@@ -1,18 +1,21 @@
 {
   "name": "dsh-sip",
-  "version": "0.1.5",
-  "private": true,
+  "version": "0.1.6",
+  "repository": {"type":"git","url":"git+https://github.com/Dazhuwei/dsh-sip.git"},
+  "homepage": "https://github.com/Dazhuwei/dsh-sip#readme",
+  "keywords": ["dsh-plugin", "deepseek-harness", "sip", "voip", "softphone", "macos", "软电话"],
+  "os": ["darwin"],
   "license": "GPL-3.0-only",
   "type": "module",
-  "description": "Local SIP softphone for DSH on Apple silicon",
+  "description": "SIP softphone for DeepSeek Harness on Apple Silicon Macs. Requires a manual engine build and your own SIP account.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "native/phone.m", "native/phone.mk", "native/Info.plist", "native/build.sh", "native/LICENSE*", "test/*.test.js", "README.en.md", "assets/sip-zh.png", "assets/sip-en.png", "THIRD_PARTY_NOTICES.md", "LICENSE"],
-  "scripts": {"test": "node --test test/*.test.js"},
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "native/phone.m", "native/phone.mk", "native/Info.plist", "native/build.sh", "native/LICENSE*", "test/*.test.js", "README.en.md", "assets/sip-zh.png", "assets/sip-en.png", "assets/icon-512.png", "assets/dialer.png", "assets/settings.png", "screenshots.json", "THIRD_PARTY_NOTICES.md", "LICENSE"],
+  "scripts": {"test": "node --test test/*.test.js", "build:phone": "bash native/build.sh"},
   "dsh": {
     "bundle": {"patch": "./cordis.patch.yml"},
     "client": {"platform": "web", "immediately": true}

@@ -27,7 +27,15 @@ Development and testing have been limited to an Apple Silicon MacBook. Other Mac
 - Do Not Disturb disables auto-answer and rejects ringing and new calls without interrupting an active call.
 - Mute silences your microphone. Local hold pauses two-way audio and plays waiting music to the remote party without requesting PBX hold.
 
+## Preview
+
+<img src="assets/dialer.png" alt="Dialer" width="46%"> <img src="assets/settings.png" alt="Account settings" width="46%">
+
+The previews use sample extensions and simulated registration, not live calls.
+
 ## Build and install
+
+For an existing package installation, run the commands below in the installed `dsh-sip` directory containing `native`, then reload the page. Do not add a second local copy. Builds never run automatically. Rebuild in the new package directory if the engine is missing after an upgrade.
 
 Use a path without spaces. Install Xcode Command Line Tools and Node.js (tested locally with 23.7.0). From the plugin root, with internet access, run:
 
@@ -38,7 +46,7 @@ node --test test/*.test.js
 
 The build downloads and verifies dependencies and creates `native/phone` locally. No executable ships with this source release. Check for failed or skipped tests. Loopback tests cannot confirm audio or PBX compatibility.
 
-Add the plugin root as a local directory in DSH plugin management. Keep the directory in place. Open the softphone from the sidebar or plugin settings.
+For a source checkout, add the plugin root as a local directory in DSH plugin management. Keep the directory in place. Open the softphone from the sidebar or plugin settings.
 
 ## First call
 

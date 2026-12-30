@@ -1,5 +1,16 @@
 #!/bin/bash
 set -euo pipefail
+if [[ $(uname -s) != Darwin ]]; then
+  echo 'This engine requires macOS on Apple Silicon.' >&2
+  exit 1
+fi
+if [[ $(uname -m) != arm64 ]]; then
+  if [[ $(/usr/sbin/sysctl -in sysctl.proc_translated) == 1 ]]; then
+    exec /usr/bin/arch -arm64 /bin/bash "$0" "$@"
+  fi
+  echo 'This engine requires an Apple Silicon Mac.' >&2
+  exit 1
+fi
 cd "$(dirname "$0")"
 root="$PWD"
 mkdir -p .build
